@@ -1,0 +1,48 @@
+@model dynamic
+
+<div class="mb-3">
+    <label class="form-label">Título</label>
+    <input name="Titulo" value="@Model.Titulo" class="form-control" required maxlength="255" />
+</div>
+<div class="mb-3">
+    <label class="form-label">Descripción</label>
+    <textarea name="Descripcion" class="form-control" rows="6" required>@Model.Descripcion</textarea>
+</div>
+<div class="row">
+    <div class="col-md-6 mb-3">
+        <label class="form-label">Estado</label>
+        <select name="EstadoTicketId" class="form-select">
+            <option value="">Sin estado</option>
+            @foreach (var estado in (IReadOnlyCollection<HelpDeskIA.Entidades.EstadoTicket>)ViewBag.Estados)
+            {
+                <option value="@estado.Id" selected="@(Model.EstadoTicketId == estado.Id)">@estado.Nombre</option>
+            }
+        </select>
+    </div>
+    <div class="col-md-6 mb-3">
+        <label class="form-label">Prioridad</label>
+        <select name="PrioridadTicketId" class="form-select">
+            <option value="">Sin prioridad</option>
+            @foreach (var prioridad in (IReadOnlyCollection<HelpDeskIA.Entidades.PrioridadTicket>)ViewBag.Prioridades)
+            {
+                <option value="@prioridad.Id" selected="@(Model.PrioridadTicketId == prioridad.Id)">@prioridad.Nombre</option>
+            }
+        </select>
+    </div>
+</div>
+<div class="row">
+    <div class="col-md-6 mb-3">
+        <label class="form-label">Asignado</label>
+        <select name="AsignadoId" class="form-select">
+            <option value="">Sin asignar</option>
+            @foreach (var usuario in (IReadOnlyCollection<HelpDeskIA.Entidades.Usuario>)ViewBag.Usuarios)
+            {
+                <option value="@usuario.Id" selected="@(Model.AsignadoId == usuario.Id)">@usuario.NombreCompleto</option>
+            }
+        </select>
+    </div>
+    <div class="col-md-6 mb-3">
+        <label class="form-label">Fecha de vencimiento</label>
+        <input name="FechaVencimiento" type="date" class="form-control" value="@(Model.FechaVencimiento?.ToString("yyyy-MM-dd"))" />
+    </div>
+</div>

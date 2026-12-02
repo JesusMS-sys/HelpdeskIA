@@ -1,0 +1,29 @@
+@model HelpDeskIA.Web.ViewModels.Tickets.TicketViewModel
+@{
+    ViewData["Title"] = $"Ticket {Model.Numero}";
+}
+
+<h1 class="h3">@Model.Numero</h1>
+<dl class="row">
+    <dt class="col-sm-3">Título</dt><dd class="col-sm-9">@Model.Titulo</dd>
+    <dt class="col-sm-3">Descripción</dt><dd class="col-sm-9"><div style="white-space: pre-wrap">@Model.Descripcion</div></dd>
+    <dt class="col-sm-3">Estado</dt><dd class="col-sm-9">@(Model.Estado ?? "Sin estado")</dd>
+    <dt class="col-sm-3">Prioridad</dt><dd class="col-sm-9">@(Model.Prioridad ?? "Sin prioridad")</dd>
+    <dt class="col-sm-3">Creador</dt><dd class="col-sm-9">@Model.Creador</dd>
+    <dt class="col-sm-3">Asignado</dt><dd class="col-sm-9">@(Model.Asignado ?? "Sin asignar")</dd>
+    <dt class="col-sm-3">Creación</dt><dd class="col-sm-9">@Model.FechaCreacion.ToString("u")</dd>
+    <dt class="col-sm-3">Actualización</dt><dd class="col-sm-9">@(Model.FechaActualizacion?.ToString("u") ?? "Sin actualización")</dd>
+    <dt class="col-sm-3">Vencimiento</dt><dd class="col-sm-9">@(Model.FechaVencimiento?.ToString("d") ?? "Sin vencimiento")</dd>
+    <dt class="col-sm-3">Resolución</dt><dd class="col-sm-9">@(Model.FechaResolucion?.ToString("u") ?? "Sin resolver")</dd>
+    <dt class="col-sm-3">Cerrado por</dt><dd class="col-sm-9">@(Model.CerradoPor ?? "Sin cerrar")</dd>
+</dl>
+
+@if (User.IsInRole("Administrador"))
+{
+    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Editar</a>
+    <a asp-action="Index" class="btn btn-secondary">Volver</a>
+}
+else
+{
+    <a asp-action="MisTickets" class="btn btn-secondary">Volver</a>
+}

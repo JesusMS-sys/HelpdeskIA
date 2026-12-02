@@ -1,0 +1,37 @@
+@model IReadOnlyCollection<HelpDeskIA.Web.ViewModels.Catalogos.PrioridadTicketViewModel>
+@{
+    ViewData["Title"] = "Prioridades de ticket";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">Prioridades de ticket</h1>
+    <a asp-action="Create" class="btn btn-primary">Crear prioridad</a>
+</div>
+
+@if (TempData["CatalogError"] is string catalogError)
+{
+    <div class="alert alert-danger" role="alert">@catalogError</div>
+}
+
+<table class="table table-striped align-middle">
+    <thead>
+        <tr><th>Nombre</th><th>Creación</th><th>Actualización</th><th></th></tr>
+    </thead>
+    <tbody>
+    @foreach (var prioridad in Model)
+    {
+        <tr>
+            <td>@prioridad.Nombre</td>
+            <td>@prioridad.FechaCreacion.ToString("u")</td>
+            <td>@prioridad.FechaActualizacion.ToString("u")</td>
+            <td class="text-end">
+                <a asp-action="Edit" asp-route-id="@prioridad.Id" class="btn btn-sm btn-outline-primary">Editar</a>
+                <form asp-action="Delete" asp-route-id="@prioridad.Id" method="post" class="d-inline"
+                      onsubmit="return confirm('¿Eliminar esta prioridad?');">
+                    <button type="submit" class="btn btn-sm btn-outline-danger">Eliminar</button>
+                </form>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

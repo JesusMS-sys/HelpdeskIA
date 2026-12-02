@@ -1,0 +1,14 @@
+﻿@{
+    ViewData["Title"] = "Inicio";
+}
+
+<div class="text-center py-5">
+    <h1 class="display-5">HelpDeskIA</h1>
+    <p class="lead">Sistema de mesa de ayuda para crear y administrar tickets de soporte.</p>
+
+    @if (User.Identity?.IsAuthenticated != true)
+    {
+        <a asp-controller="Cuenta" asp-action="Login" class="btn btn-primary">Iniciar sesión</a>
+        <a asp-controller="Cuenta" asp-action="Register" class="btn btn-outline-primary">Crear cuenta</a>
+    }
+</div>

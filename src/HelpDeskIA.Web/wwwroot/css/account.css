@@ -1,0 +1,51 @@
+.account-page {
+  min-height: 100vh;
+  margin-bottom: 0;
+  background: linear-gradient(135deg, #eef4ff 0%, #f8fafc 100%);
+}
+
+.account-shell {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+}
+
+.account-card {
+  width: min(100%, 520px);
+  padding: 2rem;
+  border: 1px solid #dee2e6;
+  border-radius: 0.75rem;
+  background: #fff;
+  box-shadow: 0 1rem 2.5rem rgba(33, 37, 41, 0.12);
+}
+
+.account-brand {
+  display: block;
+  margin-bottom: 1.25rem;
+  color: #212529;
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.account-brand:focus-visible,
+.account-card a:focus-visible,
+.account-card button:focus-visible,
+.account-card input:focus-visible {
+  outline: 3px solid #258cfb;
+  outline-offset: 2px;
+}
+
+@media (max-width: 575.98px) {
+  .account-shell {
+    align-items: start;
+    padding: 0;
+  }
+
+  .account-card {
+    min-height: 100vh;
+    border: 0;
+    border-radius: 0;
+  }
+}

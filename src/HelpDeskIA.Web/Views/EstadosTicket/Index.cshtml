@@ -1,0 +1,37 @@
+@model IReadOnlyCollection<HelpDeskIA.Web.ViewModels.Catalogos.EstadoTicketViewModel>
+@{
+    ViewData["Title"] = "Estados de ticket";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">Estados de ticket</h1>
+    <a asp-action="Create" class="btn btn-primary">Crear estado</a>
+</div>
+
+@if (TempData["CatalogError"] is string catalogError)
+{
+    <div class="alert alert-danger" role="alert">@catalogError</div>
+}
+
+<table class="table table-striped align-middle">
+    <thead>
+        <tr><th>Nombre</th><th>Creación</th><th>Actualización</th><th></th></tr>
+    </thead>
+    <tbody>
+    @foreach (var estado in Model)
+    {
+        <tr>
+            <td>@estado.Nombre</td>
+            <td>@estado.FechaCreacion.ToString("u")</td>
+            <td>@estado.FechaActualizacion.ToString("u")</td>
+            <td class="text-end">
+                <a asp-action="Edit" asp-route-id="@estado.Id" class="btn btn-sm btn-outline-primary">Editar</a>
+                <form asp-action="Delete" asp-route-id="@estado.Id" method="post" class="d-inline"
+                      onsubmit="return confirm('¿Eliminar este estado?');">
+                    <button type="submit" class="btn btn-sm btn-outline-danger">Eliminar</button>
+                </form>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

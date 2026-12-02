@@ -1,0 +1,20 @@
+@model HelpDeskIA.Web.ViewModels.Catalogos.EstadoTicketInputViewModel
+@{
+    ViewData["Title"] = "Editar estado";
+}
+
+<h1 class="h3">Editar estado</h1>
+<form asp-action="Edit" asp-route-id="@Context.Request.RouteValues["id"]" method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div class="mb-3">
+        <label asp-for="Nombre" class="form-label"></label>
+        <input asp-for="Nombre" class="form-control" />
+        <span asp-validation-for="Nombre" class="text-danger"></span>
+    </div>
+    <button type="submit" class="btn btn-primary">Guardar</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,21 @@
+# Build outputs
+[Bb]in/
+[Oo]bj/
+[Ll]ogs/
+artifacts/
+TestResults/
+
+# Visual Studio and IDE state
+.vs/
+.vscode/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Local secrets and environment files
+.env
+.env.*
+!.env.example
+**/secrets.json
+**/appsettings.*.local.json

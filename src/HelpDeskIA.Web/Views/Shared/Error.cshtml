@@ -1,0 +1,19 @@
+﻿@model ErrorViewModel
+@{
+    ViewData["Title"] = "Error";
+}
+
+<div class="py-4" role="alert">
+    <h1 class="h2 text-danger">No se pudo completar la solicitud</h1>
+    <p>Ocurrió un error inesperado. Puede volver al inicio o intentar nuevamente.</p>
+
+    @if (Model.ShowRequestId)
+    {
+        <p>
+            <strong>Identificador de solicitud:</strong>
+            <code>@Model.RequestId</code>
+        </p>
+    }
+
+    <a asp-controller="Home" asp-action="Index" class="btn btn-primary">Volver al inicio</a>
+</div>
